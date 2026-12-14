@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feliz Navidad, Mi Amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-dark: #0f1c18;
+--bg-card: rgba(24, 42, 36, 0.78);
+--gold: #e5c17b;
+--gold-soft: #f5e1b5;
+--crimson: #8c2734;
+--text-main: #f7f4ee;
+--text-muted: #d6cfc2;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+background: radial-gradient(circle at top, #1b332b 0%, var(--bg-dark) 65%, #09110e 100%);
+color: var(--text-main);
+line-height: 1.75;
+overflow-x: hidden;
+min-height: 100vh;
+}
+
+/* Nieve sutil */
+.snow-container {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 10;
+overflow: hidden;
+}
+
+.snowflake {
+position: absolute;
+top: -10px;
+color: rgba(255, 255, 255, 0.45);
+user-select: none;
+animation: fall linear infinite;
+}
+
+@keyframes fall {
+to {
+transform: translateY(105vh);
+}
+}
+
+header {
+text-align: center;
+padding: 4.5rem 1.5rem 2.5rem;
+max-width: 780px;
+margin: 0 auto;
+}
+
+.badge {
+display: inline-block;
+font-size: 0.78rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(--gold);
+border: 1px solid rgba(229, 193, 123, 0.4);
+padding: 0.4rem 1.1rem;
+border-radius: 999px;
+margin-bottom: 1.4rem;
+background: rgba(140, 39, 52, 0.2);
+}
+
+h1 {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(2.5rem, 6vw, 4rem);
+font-weight: 600;
+color: var(--gold-soft);
+line-height: 1.15;
+margin-bottom: 0.8rem;
+}
+
+.subtitle {
+font-family: 'Cormorant Garamond', serif;
+font-style: italic;
+font-size: 1.35rem;
+color: var(--text-muted);
+}
+
+.divider {
+width: 90px;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--gold), transparent);
+margin: 2rem auto;
+}
+
+main {
+max-width: 860px;
+margin: 0 auto;
+padding: 0 1.25rem 5rem;
+position: relative;
+z-index: 2;
+}
+
+.letter-card {
+background: var(--bg-card);
+border: 1px solid rgba(229, 193, 123, 0.22);
+border-radius: 20px;
+padding: clamp(1.8rem, 4vw, 3.2rem);
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+backdrop-filter: blur(8px);
+margin-bottom: 3.5rem;
+}
+
+.letter-card p {
+font-size: 1.03rem;
+color: var(--text-main);
+margin-bottom: 1.4rem;
+font-weight: 300;
+}
+
+.letter-card p:last-of-type {
+margin-bottom: 0;
+}
+
+.highlight {
+color: var(--gold-soft);
+font-weight: 500;
+}
+
+.signature {
+margin-top: 2rem;
+text-align: right;
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.55rem;
+font-style: italic;
+color: var(--gold);
+}
+
+.gallery-title {
+text-align: center;
+font-family: 'Cormorant Garamond', serif;
+font-size: 2.1rem;
+color: var(--gold-soft);
+margin-bottom: 0.5rem;
+}
+
+.gallery-caption {
+text-align: center;
+font-size: 0.92rem;
+color: var(--text-muted);
+margin-bottom: 2.2rem;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 1.4rem;
+}
+
+.photo-frame {
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(229, 193, 123, 0.2);
+border-radius: 16px;
+overflow: hidden;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.photo-frame:hover {
+transform: translateY(-5px);
+border-color: var(--gold);
+}
+
+.photo-frame img {
+width: 100%;
+height: 320px;
+object-fit: cover;
+display: block;
+}
+
+.photo-frame.featured {
+grid-column: 1 / -1;
+}
+
+.photo-frame.featured img {
+height: auto;
+max-height: 560px;
+object-fit: contain;
+background: #0a120f;
+}
+
+footer {
+text-align: center;
+padding: 2rem 1rem 3rem;
+color: var(--text-muted);
+font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+<div class="snow-container" id="snow"></div>
+
+<header>
+<div class="badge">Navidad & Año Nuevo 2026 – 2027</div>
+<h1>Para ti, mi compañera de vida</h1>
+<p class="subtitle">Un pequeño rincón para celebrar nuestro amor, nuestros viajes y todo lo que viene</p>
+<div class="divider"></div>
+</header>
+
+<main>
+<section class="letter-card">
+<p>
+En esta época tan especial del año, quiero detenerme un momento para darte las gracias desde lo más profundo de mi corazón <span class="highlight">por ser mi esposa</span>, mi mejor amiga y mi hogar sin importar en qué lugar del mundo estemos.
+</p>
+<p>
+Al mirar atrás y recordar todo lo que vivimos este año, me lleno de alegría por los <span class="highlight">momentos tan lindos que compartimos juntos</span>: cada caminata, cada risa espontánea, el frío de nuestras aventuras y esos paisajes inolvidables que hoy se convierten en nuestros mejores recuerdos. Contigo, hasta el día más sencillo se vuelve extraordinario.
+</p>
+<p>
+Mi mayor deseo es que <span class="highlight">sigamos coleccionando estas aventuras</span> por muchos años más, caminando siempre de la mano, celebrando cada alegría y sorteando juntos cualquier obstáculo que se cruce en nuestro camino, con la certeza de que mientras estemos unidos, todo es posible.
+</p>
+<p>
+Que esta Navidad llene tu corazón de paz y que este nuevo año traiga consigo el cumplimiento de <span class="highlight">todos tus deseos, tus metas personales y cada uno de nuestros sueños en conjunto</span>. Gracias por elegirme cada día.
+</p>
+<div class="signature">
+Feliz Navidad y próspero Año Nuevo, mi amor.<br>
+Con todo mi amor, Javier
+</div>
+</section>
+
+<h2 class="gallery-title">Nuestros momentos este año</h2>
+<p class="gallery-caption">Recuerdos que guardo en el corazón</p>
+
+<section class="gallery">
+<div class="photo-frame featured">
+<img src="1000269228.jpg" alt="Portada juntos en Chinatown, Nueva York" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000269076.jpg" alt="Caminando juntos en Central Park" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268896.jpg" alt="Juntos frente al mar en el ferry" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268718.jpg" alt="Juntos en Hudson Yards" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268800.jpg" alt="Noche iluminada en Times Square" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000263646.jpg" alt="Juntos frente al castillo en Casa Loma" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268858.jpg" alt="Paseando por las calles de Manhattan" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268975.jpg" alt="En el Oculus de Nueva York" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000268918.jpg" alt="Mirando el horizonte desde el ferry" loading="lazy" />
+</div>
+<div class="photo-frame">
+<img src="1000263817.jpg" alt="Frente a la puerta tradicional en Chinatown" loading="lazy" />
+</div>
+</section>
+</main>
+
+<footer>
+Hecho con amor para ti • Navidad 2026
+</footer>
+
+<script>
+const snowContainer = document.getElementById('snow');
+const flakes = 28;
+for (let i = 0; i < flakes; i++) {
+const flake = document.createElement('span');
+flake.className = 'snowflake';
+flake.textContent = '❄';
+flake.style.left = Math.random() * 100 + 'vw';
+flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+flake.style.animationDelay = (Math.random() * 5) + 's';
+snowContainer.appendChild(flake);
+}
+</script>
+</body>
+</html>
