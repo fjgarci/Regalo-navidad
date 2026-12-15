@@ -100,7 +100,7 @@ margin: 2rem auto;
 }
 
 main {
-max-width: 860px;
+max-width: 960px;
 margin: 0 auto;
 padding: 0 1.25rem 5rem;
 position: relative;
@@ -108,13 +108,14 @@ z-index: 2;
 }
 
 .letter-card {
+max-width: 860px;
+margin: 0 auto 3.5rem;
 background: var(--bg-card);
 border: 1px solid rgba(229, 193, 123, 0.22);
 border-radius: 20px;
 padding: clamp(1.8rem, 4vw, 3.2rem);
 box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 backdrop-filter: blur(8px);
-margin-bottom: 3.5rem;
 }
 
 .letter-card p {
@@ -154,45 +155,70 @@ margin-bottom: 0.5rem;
 text-align: center;
 font-size: 0.92rem;
 color: var(--text-muted);
-margin-bottom: 2.2rem;
+margin-bottom: 1.8rem;
 }
 
-.gallery {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: 1.4rem;
+/* Carrusel infinito compacto */
+.carousel {
+position: relative;
+overflow: hidden;
+width: 100%;
+padding: 0.6rem 0 1.2rem;
+-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.carousel-track {
+display: flex;
+gap: 1rem;
+width: max-content;
+animation: scroll-infinite var(--carousel-duration, 38s) linear infinite;
+will-change: transform;
+}
+
+.carousel:hover .carousel-track,
+.carousel:active .carousel-track {
+animation-play-state: paused;
+}
+
+@keyframes scroll-infinite {
+from {
+transform: translateX(0);
+}
+to {
+transform: translateX(calc(-1 * var(--scroll-distance, 50%)));
+}
 }
 
 .photo-frame {
+flex: 0 0 auto;
+width: 240px;
+height: 220px;
 background: rgba(255, 255, 255, 0.04);
-border: 1px solid rgba(229, 193, 123, 0.2);
-border-radius: 16px;
+border: 1px solid rgba(229, 193, 123, 0.25);
+border-radius: 14px;
 overflow: hidden;
-box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-transition: transform 0.35s ease, border-color 0.35s ease;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .photo-frame:hover {
-transform: translateY(-5px);
+transform: translateY(-4px);
 border-color: var(--gold);
 }
 
 .photo-frame img {
 width: 100%;
-height: 320px;
+height: 100%;
 object-fit: cover;
 display: block;
 }
 
-.photo-frame.featured {
-grid-column: 1 / -1;
+@media (max-width: 480px) {
+.photo-frame {
+width: 190px;
+height: 185px;
 }
-
-.photo-frame.featured img {
-height: auto;
-max-height: 560px;
-object-fit: contain;
-background: #0a120f;
 }
 
 footer {
@@ -234,38 +260,40 @@ Con todo mi amor, Javier
 </section>
 
 <h2 class="gallery-title">Nuestros momentos este año</h2>
-<p class="gallery-caption">Recuerdos que guardo en el corazón</p>
+<p class="gallery-caption">Recuerdos que guardo en el corazón • Mantén presionada una foto para pausar</p>
 
-<section class="gallery">
-<div class="photo-frame featured">
-<img src="1000269228.jpg" alt="Portada juntos en Chinatown, Nueva York" loading="lazy" />
+<section class="carousel" aria-label="Carrusel de recuerdos">
+<div class="carousel-track" id="carouselTrack">
+<div class="photo-frame">
+<img src="1000269228.jpg" alt="Portada juntos en Chinatown, Nueva York" />
 </div>
 <div class="photo-frame">
-<img src="20251209_203022.jpg" alt="Caminando juntos en Central Park" loading="lazy" />
+<img src="20251209_203022.jpg" alt="Caminando juntos en Central Park" />
 </div>
 <div class="photo-frame">
-<img src="20260126_182701.jpg" alt="Juntos frente al mar en el ferry" loading="lazy" />
+<img src="20260126_182701.jpg" alt="Juntos frente al mar en el ferry" />
 </div>
 <div class="photo-frame">
-<img src="20260402_100723(0).jpg" alt="Juntos en Hudson Yards" loading="lazy" />
+<img src="20260402_100723(0).jpg" alt="Juntos en Hudson Yards" />
 </div>
 <div class="photo-frame">
-<img src="20260405_093247.jpg" alt="Noche iluminada en Times Square" loading="lazy" />
+<img src="20260405_093247.jpg" alt="Noche iluminada en Times Square" />
 </div>
 <div class="photo-frame">
-<img src="20260530_152107.jpg" alt="Juntos frente al castillo en Casa Loma" loading="lazy" />
+<img src="20260530_152107.jpg" alt="Juntos frente al castillo en Casa Loma" />
 </div>
 <div class="photo-frame">
-<img src="20261027_142110.jpg" alt="Paseando por las calles de Manhattan" loading="lazy" />
+<img src="20261027_142110.jpg" alt="Paseando por las calles de Manhattan" />
 </div>
 <div class="photo-frame">
-<img src="20261030_125725.jpg" alt="En el Oculus de Nueva York" loading="lazy" />
+<img src="20261030_125725.jpg" alt="En el Oculus de Nueva York" />
 </div>
 <div class="photo-frame">
-<img src="20261128_183312.jpg" alt="Mirando el horizonte desde el ferry" loading="lazy" />
+<img src="20261128_183312.jpg" alt="Mirando el horizonte desde el ferry" />
 </div>
 <div class="photo-frame">
-<img src="20261130_145214.jpg" alt="Frente a la puerta tradicional en Chinatown" loading="lazy" />
+<img src="20261130_145214.jpg" alt="Frente a la puerta tradicional en Chinatown" />
+</div>
 </div>
 </section>
 </main>
@@ -286,6 +314,40 @@ flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
 flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
 flake.style.animationDelay = (Math.random() * 5) + 's';
 snowContainer.appendChild(flake);
+}
+
+const track = document.getElementById('carouselTrack');
+if (track) {
+const originalItems = Array.from(track.children);
+const gapPx = parseFloat(getComputedStyle(track).gap) || 16;
+
+function setupInfiniteCarousel() {
+track.querySelectorAll('[data-clone="true"]').forEach(el => el.remove());
+
+let baseWidth = 0;
+originalItems.forEach((item, index) => {
+baseWidth += item.getBoundingClientRect().width;
+if (index < originalItems.length - 1) {
+baseWidth += gapPx;
+}
+});
+
+originalItems.forEach(item => {
+const clone = item.cloneNode(true);
+clone.setAttribute('data-clone', 'true');
+clone.setAttribute('aria-hidden', 'true');
+track.appendChild(clone);
+});
+
+const distance = baseWidth + gapPx;
+track.style.setProperty('--scroll-distance', `${distance}px`);
+const secondsPerPhoto = 3.8;
+track.style.setProperty('--carousel-duration', `${originalItems.length * secondsPerPhoto}s`);
+}
+
+window.addEventListener('load', setupInfiniteCarousel);
+window.addEventListener('resize', setupInfiniteCarousel);
+setupInfiniteCarousel();
 }
 </script>
 </body>
